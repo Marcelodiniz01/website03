@@ -1,0 +1,598 @@
+/* Importando fontes modernas */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
+
+/* Variáveis CSS para consistência */
+:root {
+  --primary-color: #007bff; /* Azul vibrante */
+  --primary-dark: #0056b3; /* Azul mais escuro */
+  --primary-light: #66b3ff; /* Azul mais claro */
+  --secondary-color: #00bcd4; /* Ciano para destaque */
+  --accent-color: #00e5ff; /* Azul elétrico */
+  --bg-primary: #000000; /* Preto profundo */
+  --bg-secondary: #1a1a1a; /* Cinza escuro */
+  --bg-card: #2c2c2c; /* Cinza para cards */
+  --text-primary: #ffffff; /* Branco */
+  --text-secondary: #e0e0e0; /* Cinza claro */
+  --text-muted: #b0b0b0; /* Cinza suave */
+  --border-color: #444444; /* Borda cinza */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+  --gradient-primary: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%);
+  --gradient-secondary: linear-gradient(135deg, var(--secondary-color) 0%, var(--accent-color) 100%);
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Reset e configurações base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Partículas flutuantes de fundo - inspirado no portfólio */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(circle at 20% 80%, rgba(0, 123, 255, 0.15) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(102, 179, 255, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 40% 40%, rgba(0, 188, 212, 0.08) 0%, transparent 50%);
+  z-index: -1;
+  animation: backgroundFloat 25s ease-in-out infinite;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(circle at 60% 30%, rgba(0, 229, 255, 0.05) 0%, transparent 40%),
+    radial-gradient(circle at 30% 70%, rgba(0, 123, 255, 0.08) 0%, transparent 40%);
+  z-index: -1;
+  animation: backgroundFloat 30s ease-in-out infinite reverse;
+}
+
+@keyframes backgroundFloat {
+  0%, 100% { 
+    transform: scale(1) rotate(0deg) translateX(0px) translateY(0px); 
+    opacity: 1;
+  }
+  25% { 
+    transform: scale(1.05) rotate(1deg) translateX(10px) translateY(-5px); 
+    opacity: 0.8;
+  }
+  50% { 
+    transform: scale(1.1) rotate(2deg) translateX(-5px) translateY(10px); 
+    opacity: 0.9;
+  }
+  75% { 
+    transform: scale(1.03) rotate(-1deg) translateX(-10px) translateY(-8px); 
+    opacity: 0.7;
+  }
+}
+
+/* Container principal com animação de entrada suave */
+.container {
+  background: rgba(26, 26, 26, 0.85);
+  backdrop-filter: blur(25px);
+  border: 1px solid rgba(0, 123, 255, 0.2);
+  border-radius: 24px;
+  padding: 3rem 2.5rem;
+  width: 100%;
+  max-width: 480px;
+  box-shadow: 
+    0 25px 50px -12px rgba(0, 0, 0, 0.25),
+    0 0 0 1px rgba(0, 123, 255, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  position: relative;
+  overflow: hidden;
+  animation: containerEntrance 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes containerEntrance {
+  0% {
+    opacity: 0;
+    transform: translateY(60px) scale(0.95);
+    filter: blur(10px);
+  }
+  50% {
+    opacity: 0.8;
+    transform: translateY(20px) scale(0.98);
+    filter: blur(5px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0px);
+  }
+}
+
+/* Efeito de brilho no container - inspirado no portfólio */
+.container::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg, 
+    transparent, 
+    rgba(0, 123, 255, 0.1), 
+    rgba(102, 179, 255, 0.15),
+    rgba(0, 188, 212, 0.1),
+    transparent
+  );
+  transition: left 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.container:hover::before {
+  left: 100%;
+}
+
+/* Efeito de pulso sutil no container */
+.container::after {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(45deg, 
+    rgba(0, 123, 255, 0.3), 
+    rgba(102, 179, 255, 0.2), 
+    rgba(0, 188, 212, 0.3),
+    rgba(0, 229, 255, 0.2)
+  );
+  border-radius: 26px;
+  z-index: -1;
+  opacity: 0;
+  animation: containerPulse 4s ease-in-out infinite;
+}
+
+@keyframes containerPulse {
+  0%, 100% { opacity: 0; transform: scale(1); }
+  50% { opacity: 0.3; transform: scale(1.02); }
+}
+
+/* Título principal com animação de texto */
+h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 2rem;
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  position: relative;
+  animation: titleReveal 1.5s cubic-bezier(0.4, 0, 0.2, 1) 0.3s both;
+}
+
+@keyframes titleReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(-30px) rotateX(90deg);
+    filter: blur(10px);
+  }
+  50% {
+    opacity: 0.7;
+    transform: translateY(-10px) rotateX(45deg);
+    filter: blur(5px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotateX(0deg);
+    filter: blur(0px);
+  }
+}
+
+/* Campo de entrada com animações aprimoradas */
+#cep {
+  width: 100%;
+  padding: 1rem 1.5rem;
+  font-size: 1.1rem;
+  font-weight: 500;
+  background: var(--bg-card);
+  border: 2px solid var(--border-color);
+  border-radius: 16px;
+  color: var(--text-primary);
+  outline: none;
+  transition: var(--transition);
+  margin-bottom: 1.5rem;
+  position: relative;
+  animation: inputSlideIn 1s cubic-bezier(0.4, 0, 0.2, 1) 0.6s both;
+}
+
+@keyframes inputSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateX(-40px) rotateY(-15deg);
+    filter: blur(5px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) rotateY(0deg);
+    filter: blur(0px);
+  }
+}
+
+#cep::placeholder {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+#cep:focus {
+  border-color: var(--primary-color);
+  box-shadow: 
+    0 0 0 4px rgba(0, 123, 255, 0.15),
+    0 0 20px rgba(0, 123, 255, 0.3);
+  background: var(--bg-secondary);
+  transform: translateY(-2px);
+}
+
+#cep:hover {
+  border-color: var(--primary-light);
+  transform: translateY(-1px);
+}
+
+/* Botão de busca com animações do portfólio */
+button {
+  width: 100%;
+  padding: 1rem 2rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  background: var(--gradient-primary);
+  color: white;
+  border: none;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 2rem;
+  animation: buttonSlideIn 1s cubic-bezier(0.4, 0, 0.2, 1) 0.9s both;
+}
+
+@keyframes buttonSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateX(40px) rotateY(15deg);
+    filter: blur(5px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) rotateY(0deg);
+    filter: blur(0px);
+  }
+}
+
+/* Efeito shimmer no botão */
+button::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg, 
+    transparent, 
+    rgba(255, 255, 255, 0.4), 
+    rgba(255, 255, 255, 0.6),
+    rgba(255, 255, 255, 0.4),
+    transparent
+  );
+  transition: left 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+button:hover::before {
+  left: 100%;
+}
+
+button:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 
+    0 15px 35px rgba(0, 123, 255, 0.4),
+    0 5px 15px rgba(0, 123, 255, 0.2);
+}
+
+button:active {
+  transform: translateY(-2px) scale(1.01);
+}
+
+/* Estados de loading com animação aprimorada */
+button.loading {
+  pointer-events: none;
+  opacity: 0.8;
+}
+
+button.loading::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  margin: -10px 0 0 -10px;
+  border: 2px solid transparent;
+  border-top: 2px solid white;
+  border-right: 2px solid rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+  animation: spinGlow 1s linear infinite;
+}
+
+@keyframes spinGlow {
+  0% { 
+    transform: rotate(0deg); 
+    box-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+  }
+  100% { 
+    transform: rotate(360deg); 
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+  }
+}
+
+/* Área de resultados com animação de revelação */
+#resultado {
+  min-height: 60px;
+  animation: resultAreaReveal 1s cubic-bezier(0.4, 0, 0.2, 1) 1.2s both;
+}
+
+@keyframes resultAreaReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+    filter: blur(5px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0px);
+  }
+}
+
+/* Estilização dos resultados com animações sequenciais */
+#resultado p {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 1rem 1.5rem;
+  margin-bottom: 0.75rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+#resultado p::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(0, 123, 255, 0.1), transparent);
+  transition: left 0.6s ease;
+}
+
+#resultado p:hover::before {
+  left: 100%;
+}
+
+#resultado p:hover {
+  background: var(--bg-card);
+  border-color: var(--primary-color);
+  transform: translateX(8px) translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0, 123, 255, 0.2);
+}
+
+#resultado p strong {
+  color: var(--text-primary);
+  font-weight: 600;
+  display: inline-block;
+  min-width: 100px;
+}
+
+/* Resultado de sucesso com animação de entrada */
+#resultado.success p {
+  border-left: 4px solid var(--secondary-color);
+  animation: successSlideIn 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes successSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateX(30px) rotateY(15deg);
+    filter: blur(3px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) rotateY(0deg);
+    filter: blur(0px);
+  }
+}
+
+/* Resultado de erro com animação de shake aprimorada */
+#resultado.error p {
+  background: rgba(255, 0, 0, 0.1);
+  border: 1px solid rgba(255, 0, 0, 0.3);
+  border-left: 4px solid #ff0000;
+  color: #ffcccc;
+  animation: errorShake 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes errorShake {
+  0%, 100% { 
+    transform: translateX(0) rotateZ(0deg); 
+    filter: blur(0px);
+  }
+  10% { 
+    transform: translateX(-8px) rotateZ(-1deg); 
+    filter: blur(1px);
+  }
+  20% { 
+    transform: translateX(8px) rotateZ(1deg); 
+    filter: blur(1px);
+  }
+  30% { 
+    transform: translateX(-6px) rotateZ(-0.5deg); 
+    filter: blur(0.5px);
+  }
+  40% { 
+    transform: translateX(6px) rotateZ(0.5deg); 
+    filter: blur(0.5px);
+  }
+  50% { 
+    transform: translateX(-4px) rotateZ(-0.25deg); 
+    filter: blur(0px);
+  }
+  60% { 
+    transform: translateX(4px) rotateZ(0.25deg); 
+    filter: blur(0px);
+  }
+  70% { 
+    transform: translateX(-2px) rotateZ(0deg); 
+    filter: blur(0px);
+  }
+  80% { 
+    transform: translateX(2px) rotateZ(0deg); 
+    filter: blur(0px);
+  }
+  90% { 
+    transform: translateX(-1px) rotateZ(0deg); 
+    filter: blur(0px);
+  }
+}
+
+/* Responsividade */
+@media (max-width: 640px) {
+  body {
+    padding: 0.5rem;
+  }
+
+  .container {
+    padding: 2rem 1.5rem;
+    border-radius: 20px;
+  }
+
+  h1 {
+    font-size: 1.75rem;
+    margin-bottom: 1.5rem;
+  }
+
+  #cep, button {
+    font-size: 1rem;
+    padding: 0.875rem 1.25rem;
+  }
+
+  #resultado p {
+    padding: 0.875rem 1.25rem;
+    font-size: 0.9rem;
+  }
+
+  #resultado p strong {
+    min-width: 80px;
+    display: block;
+    margin-bottom: 0.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 1.5rem 1rem;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+  }
+
+  #cep, button {
+    border-radius: 12px;
+  }
+
+  #resultado p {
+    border-radius: 8px;
+  }
+}
+
+/* Melhorias de acessibilidade */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  body::before,
+  body::after {
+    animation: none;
+  }
+
+  .container::after {
+    animation: none;
+  }
+}
+
+/* Modo de alto contraste */
+@media (prefers-contrast: high) {
+  :root {
+    --border-color: #64748b;
+    --text-secondary: #e2e8f0;
+  }
+
+  #cep {
+    border-width: 3px;
+  }
+
+  button {
+    border: 2px solid var(--primary-color);
+  }
+}
+
+/* Suporte para temas do sistema */
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg-primary: #f8fafc;
+    --bg-secondary: #e2e8f0;
+    --bg-card: #cbd5e1;
+    --text-primary: #0f172a;
+    --text-secondary: #334155;
+    --text-muted: #64748b;
+  }
+
+  .container {
+    background: rgba(248, 250, 252, 0.9);
+    border: 1px solid rgba(203, 213, 225, 0.5);
+  }
+
+  #cep {
+    background: rgba(248, 250, 252, 0.8);
+  }
+}
+
